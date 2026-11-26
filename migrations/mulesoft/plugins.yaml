@@ -1,0 +1,9 @@
+plugins:
+- name: json-threat-protection
+  service: petstore-api-service
+  config:
+    max_container_depth: 10
+    max_string_value_length: 10
+    max_object_entry_name_length: 10
+    max_object_entry_count: 20
+    max_array_element_count: 10
