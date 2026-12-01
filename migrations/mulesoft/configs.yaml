@@ -1,0 +1,9 @@
+services:
+- name: petstore-api-service
+  url: https://petstore.swagger.io/v2
+  routes:
+  - name: petstore-api-route
+    paths:
+    - /ei
+    strip_path: false
+  enabled: true

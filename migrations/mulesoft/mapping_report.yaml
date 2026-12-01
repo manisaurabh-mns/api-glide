@@ -1,0 +1,86 @@
+api: petstore-api
+environment: Dev
+source_status: available
+source_issue: ''
+policy_inventory_status: unverified
+policy_completeness:
+  total_policies: 2
+  generated_policies: 1
+  not_generated_policies: 1
+  generated_percent: 50.0
+  not_generated_percent: 50.0
+  definition: Policy instances with generated drafts / observed policy instances;
+    not production readiness.
+policies:
+- asset_id: json-threat-protection
+  status: generated_review_required
+  mapped_fields:
+  - maxArrayElementCount
+  - maxContainerDepth
+  - maxObjectEntryCount
+  - maxObjectEntryNameLength
+  - maxStringValueLength
+  unmapped_fields: []
+  fields:
+  - source: maxArrayElementCount
+    target: max_array_element_count
+    status: mapped
+  - source: maxContainerDepth
+    target: max_container_depth
+    status: mapped
+  - source: maxObjectEntryCount
+    target: max_object_entry_count
+    status: mapped
+  - source: maxObjectEntryNameLength
+    target: max_object_entry_name_length
+    status: mapped
+  - source: maxStringValueLength
+    target: max_string_value_length
+    status: mapped
+  mapped_field_count: 5
+  total_field_count: 5
+  field_coverage_percent: 100.0
+  conditions_mapped: true
+  notes: Kong Enterprise 3.8+ requires review; defaults include an 8192-byte body
+    limit and non-JSON request rejection.
+  reasons: []
+- asset_id: spike-control
+  status: manual
+  mapped_fields: []
+  unmapped_fields:
+  - delayAttempts
+  - delayTimeInMillis
+  - exposeHeaders
+  - maximumRequests
+  - queuingLimit
+  - timePeriodInMilliseconds
+  fields:
+  - source: delayAttempts
+    target: null
+    status: manual
+  - source: delayTimeInMillis
+    target: null
+    status: manual
+  - source: exposeHeaders
+    target: hide_client_headers
+    status: manual
+  - source: maximumRequests
+    target: second
+    status: manual
+  - source: queuingLimit
+    target: null
+    status: manual
+  - source: timePeriodInMilliseconds
+    target: second
+    status: manual
+  mapped_field_count: 0
+  total_field_count: 6
+  field_coverage_percent: 0.0
+  conditions_mapped: true
+  notes: Queueing, delay and spike behavior need manual translation and validation.
+  reasons:
+  - Some configuration fields require manual mapping.
+skipped:
+- Consumers, contracts and credentials require manual migration; review all generated
+  plugins before deployment.
+deviations: []
